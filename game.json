@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Dominoes",
+  "description": "Play classic draw dominoes against the CPU with a double-six set: match the ends, block your opponent and score. Free in your browser.",
+  "about": "Dominoes brings the classic café game to your screen with a set of ivory double-six tiles, black pips and a brass spinner in the middle of each one. You play the Draw version one on one against a CPU opponent on a green cloth.\n\nEach player starts with seven tiles. On your turn you add a tile to one end of the line, matching the number of pips at that end. Doubles are placed crosswise, just like at a real table, and the line winds back and forth across the cloth as it grows. If none of your tiles fits, you draw from the boneyard until you find one that does.\n\nThe first player to empty their hand wins the round and scores all the pips left in the opponent's hand. If nobody can play, the round is blocked and the lighter hand wins the difference. Play to 50, 100 or 150 points against an easy, normal or hard opponent.",
+  "howToPlay": "Tap a tile that matches one of the open ends to play it; if it fits both ends, tap the end you want. When no tile fits, tap the boneyard to draw. Empty your hand first to score the pips left in the CPU's hand.",
+  "controls": [
+    {
+      "input": "Tap a tile",
+      "action": "Play it"
+    },
+    {
+      "input": "Tap a glowing end",
+      "action": "Choose where to play"
+    },
+    {
+      "input": "Tap the boneyard / D",
+      "action": "Draw a tile"
+    },
+    {
+      "input": "1-9",
+      "action": "Play a tile with the keyboard"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Play heavy tiles early so they cost you less if you get caught.",
+    "Keep a variety of numbers in your hand so you always have a move.",
+    "Notice which numbers the CPU cannot match, and leave those ends open.",
+    "Doubles are hard to place late in the round: play them when you can."
+  ],
+  "faq": [
+    {
+      "question": "Is Dominoes free to play?",
+      "answer": "Yes. Dominoes is free and runs in your browser, with no download or account."
+    },
+    {
+      "question": "Which version of dominoes is this?",
+      "answer": "It is the Draw game with a double-six set: seven tiles each, drawing from the boneyard when you cannot play."
+    },
+    {
+      "question": "What happens when the game is blocked?",
+      "answer": "If neither player can move, the player with fewer pips left wins the round and scores the difference."
+    }
+  ],
+  "category": "Board",
+  "tags": [
+    "dominoes",
+    "domino",
+    "tiles",
+    "board game",
+    "vs cpu"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}

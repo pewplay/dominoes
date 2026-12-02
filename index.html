@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dominoes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #2a1c12; --accent: #e8c27a; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Dominoes game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap a tile that matches one of the open ends to play it; if it fits both ends, tap the end you want. When no tile fits, tap the boneyard to draw. Empty your hand first to score the pips left in the CPU's hand.", "controls": [{"input": "Tap a tile", "action": "Play it"}, {"input": "Tap a glowing end", "action": "Choose where to play"}, {"input": "Tap the boneyard / D", "action": "Draw a tile"}, {"input": "1-9", "action": "Play a tile with the keyboard"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Play heavy tiles early so they cost you less if you get caught.", "Keep a variety of numbers in your hand so you always have a move.", "Notice which numbers the CPU cannot match, and leave those ends open.", "Doubles are hard to place late in the round: play them when you can."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
