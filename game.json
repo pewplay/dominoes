@@ -1,16 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Dominoes",
-  "description": "Play classic draw dominoes against the CPU with a double-six set: match the ends, block your opponent and score. Free in your browser.",
-  "about": "Dominoes brings the classic café game to your screen with a set of ivory double-six tiles, black pips and a brass spinner in the middle of each one. You play the Draw version one on one against a CPU opponent on a green cloth.\n\nEach player starts with seven tiles. On your turn you add a tile to one end of the line, matching the number of pips at that end. Doubles are placed crosswise, just like at a real table, and the line winds back and forth across the cloth as it grows. If none of your tiles fits, you draw from the boneyard until you find one that does.\n\nThe first player to empty their hand wins the round and scores all the pips left in the opponent's hand. If nobody can play, the round is blocked and the lighter hand wins the difference. Play to 50, 100 or 150 points against an easy, normal or hard opponent.",
-  "howToPlay": "Tap a tile that matches one of the open ends to play it; if it fits both ends, tap the end you want. When no tile fits, tap the boneyard to draw. Empty your hand first to score the pips left in the CPU's hand.",
+  "description": "Classic draw dominoes with a double-six set: match the ends and empty your hand first, vs the CPU, a friend or online. Free in your browser.",
+  "about": "Dominoes brings the classic café game to your screen with a set of ivory double-six tiles, black pips and a brass spinner in the middle of each one. Play the Draw version one on one against a CPU opponent on a green cloth, pass the device to a friend, or play online with a code.\n\nEach player starts with seven tiles. On your turn you add a tile to one end of the line, matching the number of pips at that end. Doubles are placed crosswise, just like at a real table, and the line winds back and forth across the cloth as it grows. If none of your tiles fits, you draw from the boneyard until you find one that does.\n\nThe first player to empty their hand wins the round and scores all the pips left in the opponent's hand. If nobody can play, the round is blocked and the lighter hand wins the difference. Play to 50, 100 or 150 points against an easy, normal or hard opponent.",
+  "howToPlay": "Tap a tile that matches one of the open ends to play it; if it fits both ends, choose the end you want. When no tile fits, tap the boneyard to draw, and pass if it is empty. Empty your hand first to score the pips left in your opponent's hand.",
   "controls": [
     {
       "input": "Tap a tile",
       "action": "Play it"
     },
     {
-      "input": "Tap a glowing end",
+      "input": "Left / Right end buttons",
       "action": "Choose where to play"
     },
     {
@@ -52,16 +52,19 @@
     "domino",
     "tiles",
     "board game",
-    "vs cpu"
+    "vs cpu",
+    "2 players",
+    "online",
+    "multiplayer"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
