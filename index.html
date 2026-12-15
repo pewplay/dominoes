@@ -1,36 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4a34">
   <title>Dominoes</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #2a1c12; --accent: #e8c27a; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Dominoes game area"></canvas>
+  <!-- Original PewPlay mark: ivory tiles with pips, drawn as SVG. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-dominoes" viewBox="0 0 100 100">
+        <rect x="2" y="2" width="96" height="96" rx="16" fill="#1f4a34"/>
+        <g transform="rotate(-14 36 52)">
+          <rect x="20" y="14" width="32" height="76" rx="7" fill="#fffaf0"/>
+          <line x1="23" y1="52" x2="49" y2="52" stroke="#8a7a5c" stroke-width="2"/>
+          <circle cx="36" cy="52" r="3" fill="#b08a3a"/>
+          <circle cx="29" cy="26" r="4.5" fill="#1a1512"/><circle cx="43" cy="40" r="4.5" fill="#1a1512"/>
+          <circle cx="29" cy="64" r="4.5" fill="#1a1512"/><circle cx="43" cy="64" r="4.5" fill="#1a1512"/>
+          <circle cx="29" cy="79" r="4.5" fill="#1a1512"/><circle cx="43" cy="79" r="4.5" fill="#1a1512"/>
+        </g>
+        <g transform="rotate(16 68 56)">
+          <rect x="52" y="20" width="32" height="72" rx="7" fill="#efe6d2"/>
+          <line x1="55" y1="56" x2="81" y2="56" stroke="#8a7a5c" stroke-width="2"/>
+          <circle cx="68" cy="56" r="3" fill="#b08a3a"/>
+          <circle cx="68" cy="38" r="5" fill="#1a1512"/>
+          <circle cx="61" cy="68" r="4.5" fill="#1a1512"/><circle cx="75" cy="68" r="4.5" fill="#1a1512"/>
+          <circle cx="68" cy="80" r="4.5" fill="#1a1512"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
 
-    <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+  <main id="app">
+    <div id="hud" class="hidden" aria-live="polite">
+      <span id="hud-turn" class="chip turn"></span>
+      <span id="hud-score" class="chip"></span>
+      <span id="hud-ends" class="chip"></span>
     </div>
 
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <section id="stage" class="hidden" aria-label="Dominoes table">
+      <div id="opponent" aria-label="Opponent"></div>
+      <p id="result" aria-live="polite"></p>
+      <div id="board-wrap">
+        <canvas id="board" role="img" aria-label="Domino chain on the table"></canvas>
+        <button id="boneyard" type="button" aria-label="Draw from the boneyard">
+          <span class="bone-tiles" aria-hidden="true"></span>
+          <span id="bone-n" class="bone-n"></span>
+        </button>
+      </div>
+      <div id="controls">
+        <button id="btn-left" class="pp-btn small hidden" type="button">◀ Left end</button>
+        <button id="btn-right" class="pp-btn small hidden" type="button">Right end ▶</button>
+        <button id="btn-pass" class="pp-btn small hidden" type="button">Pass</button>
+        <span id="hint"></span>
+      </div>
+      <div id="hand" role="group" aria-label="Your tiles"></div>
+      <p id="hand-label"></p>
+    </section>
+
+    <div class="topbar">
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-dominoes"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Dominoes</h1>
+            <p class="pp-start-lead">Classic draw dominoes with a double-six set: match the numbers at the ends of the line, draw from the boneyard when nothing fits, and empty your hand first.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1f4a34"/><ellipse cx="80" cy="50" rx="76" ry="36" fill="#27603f"/><g transform="rotate(90 80 46)"><rect x="65" y="16" width="30" height="60" rx="6" fill="#fffaf0"/><line x1="68" y1="46" x2="92" y2="46" stroke="#8a7a5c" stroke-width="2"/><circle cx="80" cy="46" r="2.6" fill="#b08a3a"/><circle cx="80" cy="31" r="4.4" fill="#1a1512"/><circle cx="74" cy="58" r="4" fill="#1a1512"/><circle cx="86" cy="58" r="4" fill="#1a1512"/><circle cx="74" cy="69" r="4" fill="#1a1512"/><circle cx="86" cy="69" r="4" fill="#1a1512"/></g><rect x="8" y="8" width="34" height="16" rx="8" fill="#123324"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
+            <h2 class="pp-mode-title">vs Computer</h2>
+            <p class="pp-mode-text">One on one on the green cloth, first to the target score.</p>
+            <div class="pp-seg" role="group" aria-label="Computer level">
+              <button class="seg-btn lvl" type="button" data-level="0">Easy</button>
+              <button class="seg-btn lvl" type="button" data-level="1">Normal</button>
+              <button class="seg-btn lvl" type="button" data-level="2">Hard</button>
+            </div>
+            <div class="pp-seg" role="group" aria-label="Play to">
+              <button class="seg-btn tgt" type="button" data-target="0">To 50</button>
+              <button class="seg-btn tgt" type="button" data-target="1">To 100</button>
+              <button class="seg-btn tgt" type="button" data-target="2">To 150</button>
+            </div>
+            <button id="btn-cpu" class="pp-btn primary" type="button">Shuffle the tiles</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1f4a34"/><ellipse cx="80" cy="50" rx="76" ry="36" fill="#27603f"/><g transform="rotate(90 62 46)"><rect x="47" y="18" width="30" height="56" rx="6" fill="#fffaf0"/><line x1="50" y1="46" x2="74" y2="46" stroke="#8a7a5c" stroke-width="2"/><circle cx="62" cy="46" r="2.6" fill="#b08a3a"/><circle cx="56" cy="32" r="4" fill="#1a1512"/><circle cx="68" cy="32" r="4" fill="#1a1512"/><circle cx="56" cy="60" r="4" fill="#1a1512"/><circle cx="68" cy="60" r="4" fill="#1a1512"/></g><g transform="rotate(90 104 46)"><rect x="89" y="18" width="30" height="56" rx="6" fill="#efe6d2"/><line x1="92" y1="46" x2="116" y2="46" stroke="#8a7a5c" stroke-width="2"/><circle cx="104" cy="46" r="2.6" fill="#b08a3a"/><circle cx="104" cy="32" r="4.4" fill="#1a1512"/><circle cx="98" cy="56" r="3.8" fill="#1a1512"/><circle cx="110" cy="56" r="3.8" fill="#1a1512"/><circle cx="104" cy="66" r="3.8" fill="#1a1512"/></g><circle cx="24" cy="78" r="9" fill="#ff7a59"/><text x="24" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">1</text><rect x="127" y="69" width="18" height="18" rx="4" fill="#2ec4b6"/><text x="136" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">2</text></svg>
+            <h2 class="pp-mode-title">2 players</h2>
+            <p class="pp-mode-text">Pass the device — hands stay hidden between turns.</p>
+            <div class="pp-seg" role="group" aria-label="Play to">
+              <button class="seg-btn tgt" type="button" data-target="0">To 50</button>
+              <button class="seg-btn tgt" type="button" data-target="1">To 100</button>
+              <button class="seg-btn tgt" type="button" data-target="2">To 150</button>
+            </div>
+            <button id="btn-duo" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1f4a34"/><ellipse cx="80" cy="52" rx="76" ry="36" fill="#27603f"/><g transform="rotate(90 80 52)"><rect x="64" y="20" width="32" height="64" rx="6" fill="#fffaf0"/><line x1="67" y1="52" x2="93" y2="52" stroke="#8a7a5c" stroke-width="2"/><circle cx="80" cy="52" r="2.8" fill="#b08a3a"/><circle cx="74" cy="34" r="4.2" fill="#1a1512"/><circle cx="86" cy="34" r="4.2" fill="#1a1512"/><circle cx="80" cy="42" r="4.2" fill="#1a1512"/><circle cx="74" cy="66" r="4.2" fill="#1a1512"/><circle cx="86" cy="66" r="4.2" fill="#1a1512"/></g><path d="M64 14a22 22 0 0 1 32 0M70 20a13 13 0 0 1 20 0" fill="none" stroke="#e8c27a" stroke-width="3" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">Online</h2>
+            <p class="pp-mode-text">Play a friend with a code, or a quick match. Your tiles stay yours.</p>
+            <div class="pp-seg" role="group" aria-label="Play to">
+              <button class="seg-btn tgt" type="button" data-target="0">To 50</button>
+              <button class="seg-btn tgt" type="button" data-target="1">To 100</button>
+              <button class="seg-btn tgt" type="button" data-target="2">To 150</button>
+            </div>
+            <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="pass" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="pass-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-dominoes"/></svg>
+          <div class="pp-eyebrow">Pass the device</div>
+          <h1 id="pass-name" class="pp-title">Player 1</h1>
+        </div>
+        <p id="pass-text" class="pp-text"></p>
+        <div class="pp-actions">
+          <button id="pass-ready" class="pp-btn primary" type="button">I'm ready</button>
+          <button id="pass-menu" class="pp-btn" type="button">Main menu</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-dominoes"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Dominoes</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script>window.PP_INFO = {"howToPlay": "Tap a tile that matches one of the open ends to play it; if it fits both ends, tap the end you want. When no tile fits, tap the boneyard to draw. Empty your hand first to score the pips left in the CPU's hand.", "controls": [{"input": "Tap a tile", "action": "Play it"}, {"input": "Tap a glowing end", "action": "Choose where to play"}, {"input": "Tap the boneyard / D", "action": "Draw a tile"}, {"input": "1-9", "action": "Play a tile with the keyboard"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Play heavy tiles early so they cost you less if you get caught.", "Keep a variety of numbers in your hand so you always have a move.", "Notice which numbers the CPU cannot match, and leave those ends open.", "Doubles are hard to place late in the round: play them when you can."]};</script>
-  <script src="kit.js"></script>
-  <script src="art.js"></script>
+  <script src="multiplayer/firebase-config.js"></script>
+  <script src="multiplayer/pewplay-mp.js"></script>
+  <script src="multiplayer/pewplay-lobby.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
