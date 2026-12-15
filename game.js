@@ -741,9 +741,69 @@
     };
   }
   function broadcast() { if (room) room.replaceState(snapshot()); }
+  /* Firebase RTDB drops null and empty arrays/objects and stores arrays
+     as numeric-keyed objects: normalize everything received in relay
+     (left/right start empty, an emptied hand vanishes, reveal/ends are
+     null) before rendering, or the guest crashes on the first tile. */
+  function asArray(v) {
+    if (Array.isArray(v)) return v;
+    var out = [];
+    if (v && typeof v === 'object') {
+      Object.keys(v).forEach(function (k) {
+        if (/^\d+$/.test(k)) out[Number(k)] = v[k];
+      });
+    }
+    return out;
+  }
+  function asTiles(v) {
+    return asArray(v).filter(function (t) { return t; }).map(function (t) {
+      var a = asArray(t);
+      return [a[0] | 0, a[1] | 0];
+    });
+  }
+  function asArm(v) {
+    return asArray(v).filter(function (c) { return c; }).map(function (c) {
+      return { inner: c.inner | 0, outer: c.outer | 0, dbl: !!c.dbl };
+    });
+  }
+  function asPair(v, dflt) {
+    var a = asArray(v);
+    return [typeof a[0] === 'number' ? a[0] : dflt, typeof a[1] === 'number' ? a[1] : dflt];
+  }
+  function normalizeSnapshot(snap) {
+    var last = snap.last && typeof snap.last === 'object' ? snap.last : null;
+    if (last && last.tile) last.tile = asTiles([last.tile])[0];
+    var reveal = null;
+    if (snap.reveal) {
+      var r = asArray(snap.reveal);
+      reveal = [asTiles(r[0]), asTiles(r[1])];
+    }
+    return {
+      seq: snap.seq | 0,
+      counts: asPair(snap.counts, 0),
+      guestHand: asTiles(snap.guestHand),
+      boneN: snap.boneN | 0,
+      chain: snap.chain && typeof snap.chain === 'object'
+        ? { inner: snap.chain.inner | 0, outer: snap.chain.outer | 0, dbl: !!snap.chain.dbl } : null,
+      left: asArm(snap.left), right: asArm(snap.right),
+      ends: snap.ends ? asPair(snap.ends, 0) : null,
+      turn: snap.turn === 1 ? 1 : 0,
+      scores: asPair(snap.scores, 0),
+      roundNo: snap.roundNo | 0,
+      phase: snap.phase === 'end' ? 'end' : 'play',
+      roundEnd: snap.roundEnd && typeof snap.roundEnd === 'object'
+        ? { w: typeof snap.roundEnd.w === 'number' ? snap.roundEnd.w : -1,
+            pts: snap.roundEnd.pts | 0, blocked: !!snap.roundEnd.blocked,
+            p: asPair(snap.roundEnd.p, 0) } : null,
+      matchOver: !!snap.matchOver,
+      matchWinner: typeof snap.matchWinner === 'number' ? snap.matchWinner : -1,
+      last: last, reveal: reveal,
+      targetIdx: typeof snap.targetIdx === 'number' ? snap.targetIdx : 0
+    };
+  }
   function hostReceive(m) {
     if (!room || !room.isHost || !S) return;
-    if (m.k === 'play') applyPlay(1, m.tile, m.side);   // validates turn/tile/end
+    if (m.k === 'play') applyPlay(1, asTiles([m.tile])[0], m.side);   // validates turn/tile/end
     else if (m.k === 'draw') applyDraw(1);
     else if (m.k === 'pass') applyPass(1);
     else if (m.k === 'next') { hidePanel(); nextRound(); }
@@ -752,6 +812,7 @@
   function applySnapshot(snap) {
     if (!snap || snap.seq <= appliedSeq) return;
     if (room && room.isHost) { appliedSeq = snap.seq; return; }  // host is authoritative
+    snap = normalizeSnapshot(snap);
     var wasEnd = G && G.phase === 'end', wasMatch = G && G.matchOver;
     appliedSeq = snap.seq; G = snap; localLock = false; sel = null;
     if (snap.last && snap.last.kind === 'play') sTile();
