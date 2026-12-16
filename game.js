@@ -538,7 +538,7 @@
     requestAnimationFrame(function () {
       var w = handEl.clientWidth, tw = handEl.firstChild ? handEl.firstChild.offsetWidth : 90;
       if (count > 1 && w) {
-        var step = Math.min(tw - 8, Math.max(34, (w - tw) / (count - 1)));
+        var step = Math.min(tw - 8, Math.max(16, (w - tw - 4) / (count - 1)));
         handEl.style.setProperty('--overlap', (step - tw) + 'px');
       } else handEl.style.setProperty('--overlap', '0px');
     });
