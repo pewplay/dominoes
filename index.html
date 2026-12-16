@@ -36,11 +36,24 @@
   </svg>
 
   <main id="app">
-    <div id="hud" class="hidden" aria-live="polite">
-      <span id="hud-turn" class="chip turn"></span>
-      <span id="hud-score" class="chip"></span>
-      <span id="hud-ends" class="chip"></span>
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">vs Computer</div>
+      <div class="mode-sub" id="hud-turn"></div>
     </div>
+
+    <div id="scoreboard" class="hidden" aria-live="off">
+      <div class="sb-side left" id="sb-left">
+        <div class="sb-name" id="sb-name-l">You</div>
+        <div class="sb-score" id="sb-score-l">0</div>
+      </div>
+      <div class="sb-mid"><span id="hud-score"></span><span class="sb-ends" id="hud-ends"></span></div>
+      <div class="sb-side right" id="sb-right">
+        <div class="sb-name" id="sb-name-r">CPU</div>
+        <div class="sb-score" id="sb-score-r">0</div>
+      </div>
+    </div>
+
+    <div id="ping" class="hidden"><span class="dot">●</span> <span id="ping-ms">– ms</span></div>
 
     <section id="stage" class="hidden" aria-label="Dominoes table">
       <div id="opponent" aria-label="Opponent"></div>
@@ -58,11 +71,16 @@
         <button id="btn-pass" class="pp-btn small hidden" type="button">Pass</button>
         <span id="hint"></span>
       </div>
-      <div id="hand" role="group" aria-label="Your tiles"></div>
-      <p id="hand-label"></p>
+      <div id="hand-rail">
+        <div id="hand" role="group" aria-label="Your tiles"></div>
+        <p id="hand-label"></p>
+      </div>
     </section>
 
     <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
@@ -77,7 +95,7 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-dominoes"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Dominoes</h1>
-            <p class="pp-start-lead">Classic draw dominoes with a double-six set: match the numbers at the ends of the line, draw from the boneyard when nothing fits, and empty your hand first.</p>
+            <p class="pp-start-lead">Classic draw dominoes on a green café table: match the numbers at the ends of the line, draw from the boneyard when nothing fits, and empty your hand first. The red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="pp-modes">
@@ -111,7 +129,7 @@
           <article class="pp-mode">
             <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1f4a34"/><ellipse cx="80" cy="52" rx="76" ry="36" fill="#27603f"/><g transform="rotate(90 80 52)"><rect x="64" y="20" width="32" height="64" rx="6" fill="#fffaf0"/><line x1="67" y1="52" x2="93" y2="52" stroke="#8a7a5c" stroke-width="2"/><circle cx="80" cy="52" r="2.8" fill="#b08a3a"/><circle cx="74" cy="34" r="4.2" fill="#1a1512"/><circle cx="86" cy="34" r="4.2" fill="#1a1512"/><circle cx="80" cy="42" r="4.2" fill="#1a1512"/><circle cx="74" cy="66" r="4.2" fill="#1a1512"/><circle cx="86" cy="66" r="4.2" fill="#1a1512"/></g><path d="M64 14a22 22 0 0 1 32 0M70 20a13 13 0 0 1 20 0" fill="none" stroke="#e8c27a" stroke-width="3" stroke-linecap="round"/></svg>
             <h2 class="pp-mode-title">Online</h2>
-            <p class="pp-mode-text">Play a friend with a code, or a quick match. Your tiles stay yours.</p>
+            <p class="pp-mode-text">Play a friend with a code, or a quick match. Your tiles stay yours; ping sits bottom-left on a direct link.</p>
             <div class="pp-seg" role="group" aria-label="Play to">
               <button class="seg-btn tgt" type="button" data-target="0">To 50</button>
               <button class="seg-btn tgt" type="button" data-target="1">To 100</button>

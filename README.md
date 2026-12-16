@@ -2,7 +2,7 @@
 
 ▶ **[Play Dominoes on PewPlay](https://www.pewplay.com/dominoes/)** — free, in your browser, no download.
 
-Classic draw dominoes with a double-six set: match the ends and empty your hand first, vs the CPU, a friend or online. Free in your browser.
+Classic draw dominoes with a double-six set: match the ends and empty your hand first, vs the CPU, a friend or online. Free in your browser, on a green café table with a big scoreboard and no bars; online ping sits bottom-left on a direct link.
 
 ## How to play
 
@@ -14,7 +14,8 @@ Tap a tile that matches one of the open ends to play it; if it fits both ends, c
 | Left / Right end buttons | Choose where to play |
 | Tap the boneyard / D | Draw a tile |
 | 1-9 | Play a tile with the keyboard |
-| Esc / P | Pause |
+| Esc / P | Pause (Esc leaves fullscreen first, without pausing) |
+| Red button top-right | Fullscreen on or off |
 
 ## Run it locally
 

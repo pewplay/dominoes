@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Dominoes",
   "description": "Classic draw dominoes with a double-six set: match the ends and empty your hand first, vs the CPU, a friend or online. Free in your browser.",
-  "about": "Dominoes brings the classic café game to your screen with a set of ivory double-six tiles, black pips and a brass spinner in the middle of each one. Play the Draw version one on one against a CPU opponent on a green cloth, pass the device to a friend, or play online with a code.\n\nEach player starts with seven tiles. On your turn you add a tile to one end of the line, matching the number of pips at that end. Doubles are placed crosswise, just like at a real table, and the line winds back and forth across the cloth as it grows. If none of your tiles fits, you draw from the boneyard until you find one that does.\n\nThe first player to empty their hand wins the round and scores all the pips left in the opponent's hand. If nobody can play, the round is blocked and the lighter hand wins the difference. Play to 50, 100 or 150 points against an easy, normal or hard opponent.",
+  "about": "Dominoes brings the classic café game to your screen with a set of ivory double-six tiles, black pips and a brass spinner in the middle of each one. Play the Draw version one on one against a CPU opponent on the green baize of a walnut café table, pass the device to a friend, or play online with a code.\n\nEach player starts with seven tiles. On your turn you add a tile to one end of the line, matching the number of pips at that end. Doubles are placed crosswise, just like at a real table, and the line winds back and forth across the cloth as it grows. If none of your tiles fits, you draw from the boneyard until you find one that does.\n\nThe first player to empty their hand wins the round and scores all the pips left in the opponent's hand. If nobody can play, the round is blocked and the lighter hand wins the difference. Play to 50, 100 or 150 points against an easy, normal or hard opponent.\n\nThe table fills the screen with no bars: the mode sits top-left, a big scoreboard top-centre shows both scores, the round and the open ends, and a red fullscreen button top-right toggles fullscreen where the browser supports it (hidden on iPhone Safari). Online, a small ping readout appears bottom-left when the direct link to your rival is open. Your hand rests on a wooden rail at the bottom; raised tiles are the ones that fit.",
   "howToPlay": "Tap a tile that matches one of the open ends to play it; if it fits both ends, choose the end you want. When no tile fits, tap the boneyard to draw, and pass if it is empty. Empty your hand first to score the pips left in your opponent's hand.",
   "controls": [
     {
@@ -24,6 +24,10 @@
     {
       "input": "Esc / P",
       "action": "Pause"
+    },
+    {
+      "input": "Red button top-right",
+      "action": "Fullscreen on or off (Esc leaves fullscreen without pausing)"
     }
   ],
   "tips": [
@@ -44,6 +48,10 @@
     {
       "question": "What happens when the game is blocked?",
       "answer": "If neither player can move, the player with fewer pips left wins the round and scores the difference."
+    },
+    {
+      "question": "Can I play Dominoes fullscreen on a phone?",
+      "answer": "Yes, where the browser supports it: tap the red button top-right. On iPhone Safari, which has no element fullscreen, the button stays hidden and the table simply fills the screen. Online, a small ping readout bottom-left shows the direct-link latency when that link is open."
     }
   ],
   "category": "Board",

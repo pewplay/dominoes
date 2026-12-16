@@ -73,7 +73,10 @@
 
   /* ---------- DOM ---------- */
   function $(id) { return document.getElementById(id); }
-  var startEl = $('start'), stageEl = $('stage'), hudEl = $('hud');
+  var startEl = $('start'), stageEl = $('stage');
+  var hudModeEl = $('hud-mode'), scoreboardEl = $('scoreboard'), pingEl = $('ping'), pingMsEl = $('ping-ms');
+  var sbNameL = $('sb-name-l'), sbNameR = $('sb-name-r'), sbScoreL = $('sb-score-l'), sbScoreR = $('sb-score-r');
+  var sbLeft = $('sb-left'), sbRight = $('sb-right'), hudModeName = $('hud-mode-name');
   var overlayEl = $('overlay'), passEl = $('pass');
   var resultEl = $('result'), hintEl = $('hint'), recordEl = $('record');
   var hudTurn = $('hud-turn'), hudScore = $('hud-score'), hudEnds = $('hud-ends');
@@ -376,13 +379,16 @@
     ctx.fillStyle = 'rgba(0,0,0,.35)';
     ctx.beginPath(); ctx.roundRect(x + 2, y + 3, w - 3, h - 3, r); ctx.fill();
     var g = ctx.createLinearGradient(x, y, x + w, y);
-    g.addColorStop(0, '#2a2622'); g.addColorStop(0.5, '#4a443e'); g.addColorStop(1, '#1e1a16');
+    g.addColorStop(0, '#2c5f43'); g.addColorStop(0.5, '#1f4a34'); g.addColorStop(1, '#143322');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.roundRect(x + 1, y + 1, w - 4, h - 4, r); ctx.fill();
     ctx.strokeStyle = 'rgba(232,194,122,.5)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(x + 4.5, y + 4.5, w - 10, h - 10, r * 0.7); ctx.stroke();
-    ctx.fillStyle = '#b08a3a';
-    ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) * 0.07, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(232,194,122,.65)'; ctx.lineWidth = 1.4;
+    var cxb = x + w / 2, cyb = y + h / 2, db = Math.min(w, h) * 0.3;
+    ctx.beginPath(); ctx.moveTo(cxb, cyb - db); ctx.lineTo(cxb + db * 0.62, cyb); ctx.lineTo(cxb, cyb + db); ctx.lineTo(cxb - db * 0.62, cyb); ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = '#e8c27a';
+    ctx.beginPath(); ctx.arc(cxb, cyb, Math.min(w, h) * 0.07, 0, 7); ctx.fill();
     ctx.restore();
   }
   function tileCanvas(tile, back) {
@@ -420,15 +426,30 @@
     var ctx = boardEl.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    /* baize: vignette, cloth speckle, brass inlay ring */
+    var bg = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, Math.max(W, H) * 0.72);
+    bg.addColorStop(0, 'rgba(255,255,255,.07)'); bg.addColorStop(0.65, 'rgba(0,0,0,0)'); bg.addColorStop(1, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,240,210,.05)';
+    for (var si = 0; si < 260; si++) {
+      var sx = (si * 197.3) % W, sy = (si * 113.7) % H;
+      ctx.fillRect(sx, sy, 1.6, 1.6);
+    }
+    ctx.strokeStyle = 'rgba(232,194,122,.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(W / 2, H / 2, W * 0.44, H * 0.4, 0, 0, 7); ctx.stroke();
+    ctx.strokeStyle = 'rgba(232,194,122,.1)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(W / 2, H / 2, W * 0.44 - 7, H * 0.4 - 7, 0, 0, 7); ctx.stroke();
     endZones = [];
     if (!v || !v.chain) {
       ctx.fillStyle = 'rgba(255,240,210,.75)';
       ctx.font = '800 15px system-ui,sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('The first tile opens the line', W / 2, H / 2);
+      ctx.strokeStyle = 'rgba(255,240,210,.4)'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]);
+      ctx.beginPath(); ctx.roundRect(W / 2 - 52, H / 2 - 52, 104, 52, 8); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillText('The first tile opens the line', W / 2, H / 2 + 34);
       return;
     }
-    var u = Math.min(W / 19, H / 7.2, 42);
+    var u = Math.min(W / 13, H / 6, 42);
     var geo = { u: u, x: 14, w: W - 28 };
     var cx = W / 2, cy = H / 2;
     var c0 = v.chain, len0 = c0.dbl ? u : u * 2;
@@ -547,12 +568,18 @@
       (v.counts[v.viewer] === 1 ? ' tile' : ' tiles') + ' · ' + v.scores[v.viewer] + ' points';
 
     /* HUD, controls, hint */
+    hudModeName.textContent = mode === 'cpu' ? 'vs Computer · ' + LEVELS[level]
+      : mode === 'duo' ? '2 Players' : 'Online';
     hudTurn.textContent = v.phase !== 'play' ? (v.matchOver ? 'Match over' : 'Round over')
       : MARKS[v.turn] + ' ' + n[v.turn] + (turn ? ' — your turn' : ' to play');
-    hudScore.textContent = 'Round ' + (v.roundNo + 1) + ' · ' +
-      n.map(function (nm, p) { return nm + ' ' + v.scores[p]; }).join(' · ') +
-      ' · first to ' + TARGETS[v.targetIdx];
-    hudEnds.textContent = v.ends ? 'Ends: ' + v.ends[0] + ' · ' + v.ends[1] : 'No tile played yet';
+    sbNameL.textContent = MARKS[v.viewer] + ' ' + n[v.viewer];
+    sbNameR.textContent = MARKS[opp] + ' ' + n[opp];
+    sbScoreL.textContent = v.scores[v.viewer];
+    sbScoreR.textContent = v.scores[opp];
+    sbLeft.classList.toggle('on', v.phase === 'play' && v.turn === v.viewer);
+    sbRight.classList.toggle('on', v.phase === 'play' && v.turn === opp);
+    hudScore.textContent = 'Round ' + (v.roundNo + 1) + ' · first to ' + TARGETS[v.targetIdx];
+    hudEnds.textContent = v.ends ? 'Ends ' + v.ends[0] + ' · ' + v.ends[1] : 'No tile yet';
     var choosing = !!(sel && turn && v.ends);
     leftBtn.classList.toggle('hidden', !choosing);
     rightBtn.classList.toggle('hidden', !choosing);
@@ -622,6 +649,7 @@
     if (myTurn()) sendAction({ k: 'pass' });
   });
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && fsElement()) return; // Esc esce dal fullscreen, niente pausa
     if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
       if (panelOpen && paused) { hidePanel(); e.preventDefault(); return; }
       if (playing && !panelOpen && !passOpen) { pauseGame(); e.preventDefault(); }
@@ -851,7 +879,7 @@
     lastPeerSeen = performance.now(); lastPeerBeat = 0; beatTimer = 0;
     store('played', (store('played') || 0) + 1);
     startEl.classList.add('hidden'); passEl.classList.add('hidden');
-    stageEl.classList.remove('hidden'); hudEl.classList.remove('hidden');
+    stageEl.classList.remove('hidden'); hudModeEl.classList.remove('hidden'); scoreboardEl.classList.remove('hidden'); $('btn-pause').classList.remove('hidden');
     hidePanel();
     if (r.isHost) {
       resetMatch(0);
@@ -896,7 +924,7 @@
     sessionFirst = swapFirst ? 1 - sessionFirst : 0;
     store('played', (store('played') || 0) + 1);
     startEl.classList.add('hidden'); passEl.classList.add('hidden');
-    stageEl.classList.remove('hidden'); hudEl.classList.remove('hidden');
+    stageEl.classList.remove('hidden'); hudModeEl.classList.remove('hidden'); scoreboardEl.classList.remove('hidden'); $('btn-pause').classList.remove('hidden');
     hidePanel();
     resetMatch(sessionFirst);
     viewer = m === 'duo' ? S.turn : 0;
@@ -909,7 +937,7 @@
     leaveOnline();
     playing = false; paused = false; passOpen = false; sel = null; timers = [];
     hidePanel(); passEl.classList.add('hidden');
-    stageEl.classList.add('hidden'); hudEl.classList.add('hidden');
+    stageEl.classList.add('hidden'); hudModeEl.classList.add('hidden'); scoreboardEl.classList.add('hidden'); pingEl.classList.add('hidden'); $('btn-pause').classList.add('hidden');
     startEl.classList.remove('hidden');
     updateRecord();
   }
@@ -921,7 +949,7 @@
         'Resume', hidePanel, 'Leave game', openMenu);
     } else {
       paused = true;
-      showPanel('Paused', 'Dominoes', hudScore.textContent + (v.ends ? ' · Ends: ' + v.ends[0] + ' · ' + v.ends[1] + '.' : '.'),
+      showPanel('Paused', 'Dominoes', names().map(function (nm, p) { return nm + ' ' + v.scores[p]; }).join(' · ') + ' — ' + hudScore.textContent.toLowerCase() + (v.ends ? ' · ends ' + v.ends[0] + ' · ' + v.ends[1] : '') + '.',
         'Resume', hidePanel, 'Main menu', openMenu);
     }
   }
@@ -930,6 +958,48 @@
     recordEl.textContent = played
       ? 'Matches played ' + played + ' · won vs Computer ' + wins
       : '';
+  }
+
+  /* fullscreen: red button inside the game, also in the menu.
+     iPhone Safari has no element fullscreen: button hidden there,
+     and hidden again if a request is refused (iframe). */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function (e) {
+    e.currentTarget.blur(); sClick();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
+  /* mini ping bottom-left, online only, real direct-link RTT only
+     (turn-based relay has no honest measure, so it stays hidden) */
+  var pingTimer = 0;
+  function pollPing(dt) {
+    if (mode !== 'online' || !room || !playing) { pingEl.classList.add('hidden'); return; }
+    pingTimer -= dt;
+    if (pingTimer > 0) return;
+    pingTimer = 2;
+    if (!room.netStats) return;
+    room.netStats().then(function (s) {
+      if (mode !== 'online' || !playing || !s || s.rtt == null) { pingEl.classList.add('hidden'); return; }
+      pingMsEl.textContent = s.rtt + ' ms';
+      pingEl.className = s.rtt <= 100 ? '' : s.rtt <= 200 ? 'warn' : 'bad';
+    }).catch(function () { pingEl.classList.add('hidden'); });
   }
 
   function segGroup(selector, attr, current, apply) {
@@ -968,6 +1038,7 @@
     if (!muted) sClick();
   });
   syncSound(); updateRecord();
+  $('btn-pause').classList.add('hidden');
   window.addEventListener('resize', function () { if (playing) render(); });
 
   document.addEventListener('visibilitychange', function () {
@@ -990,6 +1061,7 @@
       }
     }
     if (playing && sel && !reduced) drawBoard(view());
+    pollPing(dt);
     if (mode === 'online' && room && playing) {
       beatTimer -= dt;
       if (beatTimer <= 0) { beatTimer = 2; try { room.setMine({ t: Date.now() }); } catch (e) {} }
