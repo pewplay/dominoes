@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Dominoes",
-  "description": "Classic draw dominoes with a double-six set: match the ends and empty your hand first, vs the CPU, a friend or online. Free in your browser.",
-  "about": "Dominoes brings the classic café game to your screen with a set of ivory double-six tiles, black pips and a brass spinner in the middle of each one. Play the Draw version one on one against a CPU opponent on the green baize of a walnut café table, pass the device to a friend, or play online with a code.\n\nEach player starts with seven tiles. On your turn you add a tile to one end of the line, matching the number of pips at that end. Doubles are placed crosswise, just like at a real table, and the line winds back and forth across the cloth as it grows. If none of your tiles fits, you draw from the boneyard until you find one that does.\n\nThe first player to empty their hand wins the round and scores all the pips left in the opponent's hand. If nobody can play, the round is blocked and the lighter hand wins the difference. Play to 50, 100 or 150 points against an easy, normal or hard opponent.\n\nThe table fills the screen with no bars: the mode sits top-left, a big scoreboard top-centre shows both scores, the round and the open ends, and a red fullscreen button top-right toggles fullscreen where the browser supports it (hidden on iPhone Safari). Online, a small ping readout appears bottom-left when the direct link to your rival is open. Your hand rests on a wooden rail at the bottom; raised tiles are the ones that fit.",
-  "howToPlay": "Tap a tile that matches one of the open ends to play it; if it fits both ends, choose the end you want. When no tile fits, tap the boneyard to draw, and pass if it is empty. Empty your hand first to score the pips left in your opponent's hand.",
+  "seoTitle": "Dominoes: Free Online Draw Dominoes, 2 Player",
+  "description": "Dominoes is a free online draw game with a double-six set: match the ends and empty your hand first against the CPU or a friend.",
+  "about": "Dominoes brings the classic café game to your screen with a set of ivory double-six tiles, black pips and a brass spinner in the middle of each one. Play the Draw version one on one against a CPU opponent on the green baize of a walnut café table, pass the device to a friend, or play online with a code.\n\nEach player starts with seven tiles. On your turn you add a tile to one end of the line, matching the number of pips at that end. Doubles are placed crosswise, just like at a real table, and the line winds back and forth across the cloth as it grows. If none of your tiles fits, you draw from the boneyard until you find one that does.\n\nThe first player to empty their hand wins the round and scores all the pips left in the opponent's hand. If nobody can play, the round is blocked and the lighter hand wins the difference. Play to 50, 100 or 150 points against an easy, normal or hard opponent.\n\nThe mode sits top-left, and a big scoreboard top-centre shows both scores, the round and the open ends. Your hand rests on a wooden rail at the bottom; raised tiles are the ones that fit.",
+  "howToPlay": "In Dominoes, you try to empty your hand before your opponent by playing tiles onto a line. This is the Draw game with a double-six set, and each player starts with seven tiles. Tap a tile that matches the pips at one of the open ends. If it fits both, choose the end you want. Doubles are placed crosswise. When nothing fits, draw from the boneyard, and pass if it is empty.\n\nThe first to play every tile wins the round and scores the pips left in the other hand. If nobody can move, the round is blocked and the lighter hand wins the difference. Matches go to 50, 100 or 150 points. Play an easy, normal or hard computer opponent, a friend on the same device, or online with a code.",
   "controls": [
     {
       "input": "Tap a tile",
@@ -37,6 +38,14 @@
     "Doubles are hard to place late in the round: play them when you can."
   ],
   "faq": [
+    {
+      "question": "How do you play Dominoes?",
+      "answer": "Take turns adding a tile to either end of the line, matching the number at that end. If you cannot, draw from the boneyard. The first player to use all their tiles wins the round."
+    },
+    {
+      "question": "How is scoring done in Dominoes?",
+      "answer": "The player who empties their hand scores the total pips still held by the opponent. In a blocked round, the lighter hand scores the difference. Choose a target of 50, 100 or 150 points."
+    },
     {
       "question": "Is Dominoes free to play?",
       "answer": "Yes. Dominoes is free and runs in your browser, with no download or account."
